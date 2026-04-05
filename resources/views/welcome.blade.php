@@ -224,7 +224,6 @@
             background: var(--white);
             border-radius: 16px;
             padding: 2rem;
-            margin: -30px 2rem 0;
             position: relative;
             z-index: 10;
             display: grid;
@@ -232,8 +231,7 @@
             gap: 1.5rem;
             box-shadow: 0 8px 40px rgba(0,0,0,0.10);
             max-width: 960px;
-            margin-left: auto;
-            margin-right: auto;
+            margin: -30px auto 0;
         }
 
         .stat-item {
@@ -315,7 +313,9 @@
             gap: 1.5rem;
         }
 
-        .card-artikel {
+        /* Card artikel dibungkus <a> supaya bisa diklik */
+        a.card-artikel {
+            display: block;
             background: var(--white);
             border-radius: 14px;
             padding: 1.75rem;
@@ -324,9 +324,11 @@
             cursor: pointer;
             position: relative;
             overflow: hidden;
+            text-decoration: none;
+            color: inherit;
         }
 
-        .card-artikel::before {
+        a.card-artikel::before {
             content: '';
             position: absolute;
             top: 0; left: 0; right: 0;
@@ -337,13 +339,13 @@
             transition: transform 0.3s;
         }
 
-        .card-artikel:hover {
+        a.card-artikel:hover {
             transform: translateY(-4px);
             box-shadow: 0 12px 40px rgba(0,0,0,0.10);
             border-color: transparent;
         }
 
-        .card-artikel:hover::before { transform: scaleX(1); }
+        a.card-artikel:hover::before { transform: scaleX(1); }
 
         .card-tag {
             display: inline-block;
@@ -401,19 +403,22 @@
             gap: 1.5rem;
         }
 
-        .card-berita {
+        /* Card berita dibungkus <a> supaya bisa diklik */
+        a.card-berita {
+            display: flex;
+            gap: 1.25rem;
+            align-items: flex-start;
             background: var(--white);
             border-radius: 14px;
             padding: 1.75rem;
             border: 1px solid #ede8df;
             transition: all 0.25s;
             cursor: pointer;
-            display: flex;
-            gap: 1.25rem;
-            align-items: flex-start;
+            text-decoration: none;
+            color: inherit;
         }
 
-        .card-berita:hover {
+        a.card-berita:hover {
             transform: translateY(-3px);
             box-shadow: 0 10px 36px rgba(0,0,0,0.09);
             border-color: transparent;
@@ -628,7 +633,7 @@
 
     <!-- ── NAVBAR ── -->
     <nav class="navbar">
-        <a href="#" class="navbar-brand">
+        <a href="{{ route('home') }}" class="navbar-brand">
             <div class="brand-icon">🌿</div>
             <div>
                 <div class="brand-text">Desa Pattirolokka</div>
@@ -636,11 +641,11 @@
             </div>
         </a>
         <ul class="nav-links">
-            <li><a href="#">Beranda</a></li>
+            <li><a href="{{ route('home') }}">Beranda</a></li>
             <li><a href="#artikel">Artikel</a></li>
             <li><a href="#berita">Berita</a></li>
             <li><a href="#dana">Dana Desa</a></li>
-            <li><a href="#" class="btn-login">Masuk</a></li>
+            <li><a href="{{ route('login') }}" class="btn-login">Masuk</a></li>
         </ul>
     </nav>
 
@@ -651,7 +656,7 @@
                 <span>🏡</span> Portal Resmi Desa Pattirolokka
             </div>
             <h1 class="hero-title">
-                Website Resmi, Desa Pattirolokka,<br><span>Kec.Keera, Kab.wajo</span>
+                Website Resmi, Desa Pattirolokka,<br><span>Kec.Keera, Kab.Wajo</span>
             </h1>
             <p class="hero-desc">
                 Informasi desa yang terbuka untuk semua warga. Temukan berita terkini, artikel, dan laporan penggunaan dana desa secara transparan.
@@ -697,7 +702,10 @@
 
         <div class="grid-3">
             @foreach($artikel as $index => $a)
-            <div class="card-artikel fade-up" style="transition-delay: {{ $index * 0.07 }}s">
+            {{-- ✅ Seluruh card sekarang bisa diklik dan menuju halaman detail artikel --}}
+            <a href="{{ route('artikel.show', $a->id) }}"
+               class="card-artikel fade-up"
+               style="transition-delay: {{ $index * 0.07 }}s">
                 <div class="card-tag">Artikel</div>
                 <h3 class="card-title">{{ $a->judul }}</h3>
                 <p class="card-excerpt">{{ Str::limit($a->isi, 100) }}</p>
@@ -705,9 +713,9 @@
                     <span class="card-date">
                         {{ isset($a->created_at) ? $a->created_at->format('d M Y') : '—' }}
                     </span>
-                    <a href="#" class="card-read">Selengkapnya →</a>
+                    <span class="card-read">Selengkapnya →</span>
                 </div>
-            </div>
+            </a>
             @endforeach
         </div>
     </section>
@@ -726,7 +734,10 @@
 
         <div class="grid-berita">
             @foreach($berita as $index => $b)
-            <div class="card-berita fade-up" style="transition-delay: {{ $index * 0.08 }}s">
+            {{-- ✅ Seluruh card sekarang bisa diklik dan menuju halaman detail berita --}}
+            <a href="{{ route('berita.show', $b->id) }}"
+               class="card-berita fade-up"
+               style="transition-delay: {{ $index * 0.08 }}s">
                 <div class="berita-num">0{{ $index + 1 }}</div>
                 <div class="berita-content">
                     <div class="card-tag">Berita</div>
@@ -736,10 +747,10 @@
                         <span class="card-date">
                             {{ isset($b->created_at) ? $b->created_at->format('d M Y') : '—' }}
                         </span>
-                        <a href="#" class="card-read">Baca →</a>
+                        <span class="card-read">Baca →</span>
                     </div>
                 </div>
-            </div>
+            </a>
             @endforeach
         </div>
     </section>
@@ -772,7 +783,7 @@
     <footer>
         <div class="footer-inner">
             <div class="footer-brand">
-                <div class="brand-text" style="font-family:'Playfair Display',serif; color:#fff; font-size:1.4rem;">Desa Maju</div>
+                <div class="brand-text" style="font-family:'Playfair Display',serif; color:#fff; font-size:1.4rem;">Desa Pattirolokka</div>
                 <p class="footer-desc">
                     Portal resmi Desa Pattirolokka — menyajikan informasi yang transparan, terpercaya, dan bermanfaat untuk seluruh warga desa.
                 </p>
@@ -780,7 +791,7 @@
             <div>
                 <div class="footer-heading">Navigasi</div>
                 <ul class="footer-links">
-                    <li><a href="#">Beranda</a></li>
+                    <li><a href="{{ route('home') }}">Beranda</a></li>
                     <li><a href="#artikel">Artikel</a></li>
                     <li><a href="#berita">Berita Desa</a></li>
                     <li><a href="#dana">Dana Desa</a></li>
@@ -798,7 +809,7 @@
         </div>
         <div class="footer-bottom">
             <span>© 2025 Website Desa Pattirolokka. Semua hak dilindungi.</span>
-            <span>Dibuat dengan ❤️ menggunakan Laravel & Tailwind</span>
+            <span>Dibuat dengan ❤️ menggunakan Laravel</span>
         </div>
     </footer>
 
