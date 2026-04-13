@@ -9,19 +9,26 @@ use App\Models\DanaDesa;
 
 class DashboardController extends Controller
 {
-    public function index()
-    {
-        $stats = [
-            'total_artikel' => Artikel::count(),
-            'total_berita'  => Berita::count(),
-            'total_dana'    => DanaDesa::sum('jumlah'),
-            'artikel_baru'  => Artikel::whereMonth('created_at', now()->month)->count(),
-        ];
+   public function index()
+{
+    $artikel = Artikel::latest()->get();
+    $berita  = Berita::latest()->get();
+    $dana    = DanaDesa::latest()->get();
 
-        $artikel_terbaru = Artikel::latest()->take(5)->get();
-        $berita_terbaru  = Berita::latest()->take(5)->get();
-        $dana_list       = DanaDesa::latest()->get();
+    $totalArtikel = $artikel->count();
+    $totalBerita  = $berita->count();
+    $totalDana    = $dana->count();
+    $totalNominalDana = $dana->sum('jumlah');
 
-        return view('admin.dashboard', compact('stats', 'artikel_terbaru', 'berita_terbaru', 'dana_list'));
-    }
+    return view('admin.dashboard', compact(
+        'artikel',
+        'berita',
+        'dana',
+        'totalArtikel',
+        'totalBerita',
+        'totalDana',
+        'totalNominalDana'
+    ));
+}
+
 }
