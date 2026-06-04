@@ -440,8 +440,8 @@
 
             <!-- Featured Image -->
             <div class="featured-image-wrap">
-                @if($artikel->foto)
-                    <img src="{{ asset('storage/' . $artikel->foto) }}" alt="{{ $artikel->judul }}">
+                @if($artikel->gambar)
+                    <img src="{{ asset('storage/' . $artikel->gambar) }}" alt="{{ $artikel->judul }}">
                     @if($artikel->keterangan_foto)
                         <div class="image-caption">📷 {{ $artikel->keterangan_foto }}</div>
                     @endif
@@ -465,8 +465,8 @@
                 <h3 class="gallery-title">Galeri Foto</h3>
                 <div class="gallery-grid">
                     @foreach($artikel->galeri as $foto)
-                    <div class="gallery-item" onclick="openLightbox('{{ asset('storage/' . $foto->path) }}')">
-                        <img src="{{ asset('storage/' . $foto->path) }}" alt="Dokumentasi {{ $artikel->judul }}" loading="lazy">
+                    <div class="gallery-item" onclick="openLightbox('{{ asset('storage/' . $foto->foto) }}')">
+                        <img src="{{ asset('storage/' . $foto->foto) }}" alt="Dokumentasi {{ $artikel->judul }}" loading="lazy">
                         <div class="overlay">🔍</div>
                     </div>
                     @endforeach

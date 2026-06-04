@@ -1,38 +1,29 @@
 <?php
-// =========================================================
-// File: app/Models/Artikel.php
-// =========================================================
- 
+
 namespace App\Models;
- 
+
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
- 
+
 class Artikel extends Model
 {
     use HasFactory;
- 
+
+    protected $table = 'artikel';
+
     protected $fillable = [
-        'judul',
-        'isi',
-        'foto',
-        'keterangan_foto',
-        'status', // 'published' | 'draft'
+        'judul', 'slug', 'isi', 'gambar', 'status', 'user_id'
     ];
- 
-    /**
-     * Relasi ke galeri foto artikel.
-     */
+
+    // 🔥 TAMBAHKAN METHOD INI
     public function galeri()
     {
-        return $this->hasMany(ArtikelGaleri::class);
+        return $this->hasMany(Galeri::class, 'artikel_id');
     }
- 
-    /**
-     * Scope: hanya artikel yang sudah dipublish.
-     */
-    public function scopePublished($query)
+
+    // (Opsional) Relasi ke user pembuat
+    public function user()
     {
-        return $query->where('status', 'published');
+        return $this->belongsTo(User::class);
     }
 }

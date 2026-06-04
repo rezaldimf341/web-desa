@@ -8,18 +8,17 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('berita_galeri', function (Blueprint $table) {
+        Schema::create('dana', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('berita_id')
-                  ->constrained('beritas')
-                  ->onDelete('cascade');
-            $table->string('path');
+            $table->string('judul');
+            $table->decimal('jumlah', 15, 2);
+            $table->text('keterangan')->nullable();
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('berita_galeri');
+        Schema::dropIfExists('dana');
     }
 };

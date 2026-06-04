@@ -9,7 +9,7 @@ class DanaDesa extends Model
 {
     use HasFactory;
 
-    protected $table = 'dana_desas'; // ← ini yang penting
+    protected $table = 'dana_desa'; // ← ini yang penting
 
     protected $fillable = [
         'judul',

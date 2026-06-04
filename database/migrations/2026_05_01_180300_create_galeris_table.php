@@ -11,10 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('dana_desas', function (Blueprint $table) {
-    $table->bigInteger('jumlah')->nullable();
+        Schema::create('galeris', function (Blueprint $table) {
+    $table->id();
+    $table->foreignId('artikel_id')->constrained('artikel')->onDelete('cascade');
+    $table->string('foto');
+    $table->string('keterangan')->nullable();
+    $table->timestamps();
 });
-
     }
 
     /**
@@ -22,9 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('dana_desas', function (Blueprint $table) {
-    $table->bigInteger('jumlah')->nullable();
-});
-
+        Schema::dropIfExists('galeris');
     }
 };

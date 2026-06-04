@@ -1,30 +1,30 @@
 <?php
 
 namespace App\Models;
- 
+
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
- 
+
 class Berita extends Model
 {
     use HasFactory;
- 
+
+    protected $table = 'berita'; // 🔥 Wajib
+
     protected $fillable = [
         'judul',
+        'slug',
         'isi',
-        'foto',
-        'keterangan_foto',
-        'status', // 'published' | 'draft'
+        'gambar',
+        'status',
+        'user_id',
     ];
- 
-    public function galeri()
+
+    public function setJudulAttribute($value)
     {
-        return $this->hasMany(BeritaGaleri::class);
-    }
- 
-    public function scopePublished($query)
-    {
-        return $query->where('status', 'published');
+        $this->attributes['judul'] = $value;
+        if (empty($this->attributes['slug'])) {
+            $this->attributes['slug'] = \Illuminate\Support\Str::slug($value);
+        }
     }
 }
- 

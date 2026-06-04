@@ -641,12 +641,17 @@
             </div>
         </a>
         <ul class="nav-links">
-            <li><a href="{{ route('home') }}">Beranda</a></li>
-            <li><a href="#artikel">Artikel</a></li>
-            <li><a href="#berita">Berita</a></li>
-            <li><a href="#dana">Dana Desa</a></li>
-            <li><a href="{{ route('login') }}" class="btn-login">Masuk</a></li>
-        </ul>
+    <li><a href="{{ route('home') }}">Beranda</a></li>
+    <li><a href="#artikel">Artikel</a></li>
+    <li><a href="#berita">Berita</a></li>
+    <li><a href="#dana">Dana Desa</a></li>
+    
+    @auth
+        <li><a href="{{ route('admin.dashboard') }}" class="btn-login">Dashboard</a></li>
+    @else
+        <li><a href="{{ route('login') }}" class="btn-login">Masuk</a></li>
+    @endauth
+</ul>
     </nav>
 
     <!-- ── HERO ── -->

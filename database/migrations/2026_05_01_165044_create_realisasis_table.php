@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('realisasies', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('anggaran_id')->constrained('anggarans')->onDelete('cascade');
+            $table->string('uraian');
+            $table->decimal('jumlah', 15, 2);
+            $table->date('tanggal_realisasi');
+            $table->string('bukti')->nullable();
+            $table->text('keterangan')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('realisasies');
+    }
+};

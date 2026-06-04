@@ -8,18 +8,18 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('artikel_galeri', function (Blueprint $table) {
+        Schema::create('dana_desa', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('artikel_id')
-                  ->constrained('artikels')
-                  ->onDelete('cascade');
-            $table->string('path');
+            $table->string('judul');
+            $table->decimal('jumlah', 15, 2); // Format: 999.999.999.999,99
+            $table->text('keterangan')->nullable();
+            $table->year('tahun')->default(date('Y'));
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('artikel_galeri');
+        Schema::dropIfExists('dana_desa');
     }
 };
