@@ -7,6 +7,8 @@ use App\Models\Artikel;
 use App\Models\Berita;
 use App\Models\DanaDesa;
 use App\Models\ApbDes;
+use App\Models\ProfilDesa;
+use App\Models\File; // ✅ TAMBAHKAN IMPORT INI
 
 class HomeController extends Controller
 {
@@ -16,6 +18,9 @@ class HomeController extends Controller
             'artikel' => Artikel::latest()->get(),
             'berita'  => Berita::latest()->get(),
             'dana'    => DanaDesa::all(),
+            
+            // ✅ Data Profil Desa
+            'profil'  => ProfilDesa::first(),
             
             // ✅ Data APBDes
             'apbdes' => ApbDes::where('tahun', '2025')->orderBy('kode')->get(),
@@ -35,6 +40,9 @@ class HomeController extends Controller
                 ->where('tipe', 'subtotal')
                 ->where('kategori', 'Belanja')
                 ->get(),
+            
+            // ✅ BARU: Data File/Dokumen untuk halaman publik
+            'files' => File::latest()->get(),
         ]);
     }
 }

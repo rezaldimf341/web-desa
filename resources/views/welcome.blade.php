@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         :root {
@@ -313,7 +314,6 @@
             gap: 1.5rem;
         }
 
-        /* Card artikel dibungkus <a> supaya bisa diklik */
         a.card-artikel {
             display: block;
             background: var(--white);
@@ -403,7 +403,6 @@
             gap: 1.5rem;
         }
 
-        /* Card berita dibungkus <a> supaya bisa diklik */
         a.card-berita {
             display: flex;
             gap: 1.25rem;
@@ -435,6 +434,207 @@
         }
 
         .berita-content .card-title { font-size: 1.05rem; }
+
+        /* ══════ ✅ DOKUMEN DESA — BARU ══════ */
+        .dokumen-section {
+            background: linear-gradient(180deg, var(--cream) 0%, #f5f0e5 100%);
+            padding: 80px 2rem;
+            position: relative;
+        }
+
+        .dokumen-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .dokumen-filters {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            background: var(--white);
+            border: 1px solid #e0d9c9;
+            color: var(--muted);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.5rem 1.1rem;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--green-bright);
+            color: var(--green-bright);
+        }
+
+        .filter-btn.active {
+            background: var(--green-deep);
+            color: var(--white);
+            border-color: var(--green-deep);
+        }
+
+        .grid-dokumen {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .card-dokumen {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 1.5rem;
+            border: 1px solid #ede8df;
+            transition: all 0.25s;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-dokumen::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--green-bright), var(--gold));
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 0.3s;
+        }
+
+        .card-dokumen:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 36px rgba(0,0,0,0.08);
+            border-color: transparent;
+        }
+
+        .card-dokumen:hover::before {
+            transform: scaleY(1);
+        }
+
+        .dokumen-header {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .dokumen-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .dokumen-icon.pdf { background: #fee2e2; color: #dc2626; }
+        .dokumen-icon.doc { background: #dbeafe; color: #2563eb; }
+        .dokumen-icon.xls { background: #d1fae5; color: #059669; }
+        .dokumen-icon.img { background: #fef3c7; color: #d97706; }
+        .dokumen-icon.other { background: #f3f4f6; color: #6b7280; }
+
+        .dokumen-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .dokumen-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--green-deep);
+            line-height: 1.3;
+            margin-bottom: 0.25rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .dokumen-meta {
+            display: flex;
+            gap: 0.75rem;
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        .dokumen-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .dokumen-category {
+            display: inline-block;
+            background: var(--green-light);
+            color: var(--green-mid);
+            font-size: 0.70rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.25rem 0.65rem;
+            border-radius: 100px;
+            align-self: flex-start;
+        }
+
+        .dokumen-desc {
+            font-size: 0.82rem;
+            color: var(--muted);
+            line-height: 1.5;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--green-deep);
+            color: var(--white);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.65rem 1.2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.2s;
+            margin-top: auto;
+        }
+
+        .btn-download:hover {
+            background: var(--green-mid);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(15, 61, 46, 0.25);
+        }
+
+        .btn-download i {
+            font-size: 0.9rem;
+        }
+
+        .empty-dokumen {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--muted);
+        }
+
+        .empty-dokumen i {
+            font-size: 3rem;
+            color: #d1d5db;
+            margin-bottom: 1rem;
+            display: block;
+        }
 
         /* ── DANA DESA ── */
         .dana-section {
@@ -626,6 +826,7 @@
             .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
             .footer-bottom { justify-content: center; text-align: center; }
             .section { padding: 60px 1.25rem; }
+            .grid-dokumen { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -641,17 +842,18 @@
             </div>
         </a>
         <ul class="nav-links">
-    <li><a href="{{ route('home') }}">Beranda</a></li>
-    <li><a href="#artikel">Artikel</a></li>
-    <li><a href="#berita">Berita</a></li>
-    <li><a href="#dana">Dana Desa</a></li>
-    
-    @auth
-        <li><a href="{{ route('admin.dashboard') }}" class="btn-login">Dashboard</a></li>
-    @else
-        <li><a href="{{ route('login') }}" class="btn-login">Masuk</a></li>
-    @endauth
-</ul>
+            <li><a href="{{ route('home') }}">Beranda</a></li>
+            <li><a href="#artikel">Artikel</a></li>
+            <li><a href="#berita">Berita</a></li>
+            <li><a href="#dokumen">Dokumen</a></li>
+            <li><a href="#dana">Dana Desa</a></li>
+            
+            @auth
+                <li><a href="{{ route('admin.dashboard') }}" class="btn-login">Dashboard</a></li>
+            @else
+                <li><a href="{{ route('login') }}" class="btn-login">Masuk</a></li>
+            @endauth
+        </ul>
     </nav>
 
     <!-- ── HERO ── -->
@@ -688,8 +890,8 @@
             <div class="stat-label">Total Dana Dikelola</div>
         </div>
         <div class="stat-item">
-            <div class="stat-number">2025</div>
-            <div class="stat-label">Tahun Anggaran</div>
+            <div class="stat-number">{{ $files->count() }}</div>
+            <div class="stat-label">Dokumen Tersedia</div>
         </div>
     </div>
 
@@ -707,7 +909,6 @@
 
         <div class="grid-3">
             @foreach($artikel as $index => $a)
-            {{-- ✅ Seluruh card sekarang bisa diklik dan menuju halaman detail artikel --}}
             <a href="{{ route('artikel.show', $a->id) }}"
                class="card-artikel fade-up"
                style="transition-delay: {{ $index * 0.07 }}s">
@@ -739,7 +940,6 @@
 
         <div class="grid-berita">
             @foreach($berita as $index => $b)
-            {{-- ✅ Seluruh card sekarang bisa diklik dan menuju halaman detail berita --}}
             <a href="{{ route('berita.show', $b->id) }}"
                class="card-berita fade-up"
                style="transition-delay: {{ $index * 0.08 }}s">
@@ -759,6 +959,97 @@
             @endforeach
         </div>
     </section>
+
+    <!-- ══════ ✅ DOKUMEN DESA — BARU ══════ -->
+    <section class="dokumen-section" id="dokumen">
+        <div class="dokumen-inner">
+            <div class="section-header fade-up">
+                <div>
+                    <div class="section-label">📁 Arsip Digital</div>
+                    <h2 class="section-title">Dokumen Desa</h2>
+                </div>
+                <div style="font-size: 0.85rem; color: var(--muted);">
+                    <i class="fas fa-info-circle"></i> Klik tombol download untuk mengunduh dokumen
+                </div>
+            </div>
+
+            <!-- Filter Kategori -->
+            <div class="dokumen-filters fade-up">
+                <button class="filter-btn active" data-filter="all">Semua Dokumen</button>
+                <button class="filter-btn" data-filter="Peraturan Desa">Peraturan Desa</button>
+                <button class="filter-btn" data-filter="APBDes">APBDes</button>
+                <button class="filter-btn" data-filter="Laporan">Laporan</button>
+                <button class="filter-btn" data-filter="Surat Menyurat">Surat Menyurat</button>
+                <button class="filter-btn" data-filter="Lainnya">Lainnya</button>
+            </div>
+
+            <!-- Grid Dokumen -->
+            <div class="grid-dokumen">
+                @forelse($files as $index => $file)
+                    @php
+                        // Tentukan icon class berdasarkan extension
+                        $ext = strtolower($file->extension);
+                        if (in_array($ext, ['pdf'])) {
+                            $iconClass = 'pdf';
+                            $iconFa = 'fa-file-pdf';
+                        } elseif (in_array($ext, ['doc', 'docx'])) {
+                            $iconClass = 'doc';
+                            $iconFa = 'fa-file-word';
+                        } elseif (in_array($ext, ['xls', 'xlsx'])) {
+                            $iconClass = 'xls';
+                            $iconFa = 'fa-file-excel';
+                        } elseif (in_array($ext, ['jpg', 'jpeg', 'png', 'gif'])) {
+                            $iconClass = 'img';
+                            $iconFa = 'fa-file-image';
+                        } else {
+                            $iconClass = 'other';
+                            $iconFa = 'fa-file';
+                        }
+                        
+                        // Format ukuran file
+                        $size = $file->size;
+                        if ($size >= 1048576) {
+                            $sizeFormatted = number_format($size / 1048576, 2) . ' MB';
+                        } else {
+                            $sizeFormatted = number_format($size / 1024, 2) . ' KB';
+                        }
+                    @endphp
+                    <div class="card-dokumen fade-up" 
+                         data-category="{{ $file->category }}"
+                         style="transition-delay: {{ $index * 0.05 }}s">
+                        <div class="dokumen-header">
+                            <div class="dokumen-icon {{ $iconClass }}">
+                                <i class="fas {{ $iconFa }}"></i>
+                            </div>
+                            <div class="dokumen-info">
+                                <div class="dokumen-name" title="{{ $file->original_name }}">
+                                    {{ $file->original_name }}
+                                </div>
+                                <div class="dokumen-meta">
+                                    <span><i class="fas fa-calendar"></i> {{ $file->created_at->format('d M Y') }}</span>
+                                    <span><i class="fas fa-weight-hanging"></i> {{ $sizeFormatted }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="dokumen-category">{{ $file->category }}</span>
+                        @if($file->description)
+                            <p class="dokumen-desc">{{ $file->description }}</p>
+                        @endif
+                        <a href="{{ route('public.files.download', $file->id) }}" class="btn-download">
+                            <i class="fas fa-download"></i> Unduh Dokumen
+                        </a>
+                    </div>
+                @empty
+                    <div class="empty-dokumen">
+                        <i class="fas fa-folder-open"></i>
+                        <p>Belum ada dokumen yang tersedia.</p>
+                    </div>
+                @endforelse
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
 
     <!-- ── DANA DESA ── -->
     <section class="dana-section" id="dana">
@@ -799,6 +1090,7 @@
                     <li><a href="{{ route('home') }}">Beranda</a></li>
                     <li><a href="#artikel">Artikel</a></li>
                     <li><a href="#berita">Berita Desa</a></li>
+                    <li><a href="#dokumen">Dokumen</a></li>
                     <li><a href="#dana">Dana Desa</a></li>
                 </ul>
             </div>
@@ -847,6 +1139,34 @@
                 a.style.background = a.getAttribute('href') === `#${current}`
                     ? 'rgba(255,255,255,0.08)'
                     : '';
+            });
+        });
+
+        // ══════ ✅ Filter Dokumen by Kategori ══════
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Update active state
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                const filter = this.dataset.filter;
+                const cards = document.querySelectorAll('.card-dokumen');
+                
+                cards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = '';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(10px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
             });
         });
     </script>

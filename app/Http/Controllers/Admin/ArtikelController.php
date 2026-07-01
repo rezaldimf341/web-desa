@@ -48,8 +48,18 @@ class ArtikelController extends Controller
             $validated['gambar'] = $request->file('gambar')->store('artikel', 'public');
         }
 
-        // Auto generate slug
-        $validated['slug'] = Str::slug($validated['judul']);
+        // ✅ LOGIKA BARU: Auto generate slug yang DIJAMIN UNIK
+        $slug = Str::slug($validated['judul']);
+        $originalSlug = $slug;
+        $count = 1;
+
+        // Looping selama slug sudah ada di database
+        while (Artikel::where('slug', $slug)->exists()) {
+            $slug = $originalSlug . '-' . $count;
+            $count++;
+        }
+        
+        $validated['slug'] = $slug;
         $validated['user_id'] = auth()->id();
 
         Artikel::create($validated);
@@ -86,7 +96,18 @@ class ArtikelController extends Controller
             $validated['gambar'] = $request->file('gambar')->store('artikel', 'public');
         }
 
-        $validated['slug'] = Str::slug($validated['judul']);
+        // ✅ LOGIKA BARU: Auto generate slug yang DIJAMIN UNIK (kecuali untuk artikel ini sendiri)
+        $slug = Str::slug($validated['judul']);
+        $originalSlug = $slug;
+        $count = 1;
+
+        // Looping selama slug sudah ada di database DAN bukan milik artikel yang sedang diedit
+        while (Artikel::where('slug', $slug)->where('id', '!=', $artikel->id)->exists()) {
+            $slug = $originalSlug . '-' . $count;
+            $count++;
+        }
+
+        $validated['slug'] = $slug;
 
         $artikel->update($validated);
 

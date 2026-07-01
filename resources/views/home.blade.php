@@ -70,10 +70,104 @@
             <div style="font-size: 0.78rem; color: var(--muted); font-weight: 500; margin-top: 2px; text-transform: uppercase; letter-spacing: 0.08em;">Total Dana</div>
         </div>
         <div style="text-align: center; padding: 0.5rem;">
-            <div style="font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--green-mid);">2025</div>
-            <div style="font-size: 0.78rem; color: var(--muted); font-weight: 500; margin-top: 2px; text-transform: uppercase; letter-spacing: 0.08em;">Tahun Anggaran</div>
+            <div style="font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--green-mid);">{{ $files->count() }}</div>
+            <div style="font-size: 0.78rem; color: var(--muted); font-weight: 500; margin-top: 2px; text-transform: uppercase; letter-spacing: 0.08em;">Dokumen</div>
         </div>
     </div>
+
+    <!-- ══════ PROFIL DESA ══════ -->
+    @if(isset($profil) && $profil)
+    <section class="section" style="padding-top: 80px; padding-bottom: 80px; background: var(--cream);">
+        <div style="max-width: 1100px; margin: 0 auto;">
+            
+            <!-- Header Section -->
+            <div style="text-align: center; margin-bottom: 3.5rem;" class="fade-up">
+                <div class="section-label" style="justify-content: center;">🏛️ Profil Desa</div>
+                <h2 class="section-title" style="margin-bottom: 1rem;">Mengenal Desa Pattirolokka</h2>
+                <p style="color: var(--muted); max-width: 600px; margin: 0 auto; line-height: 1.7; font-size: 0.95rem;">
+                    Desa yang berdedikasi untuk mewujudkan kesejahteraan masyarakat melalui pembangunan berkelanjutan dan pelayanan publik yang transparan.
+                </p>
+            </div>
+
+            <!-- Tentang Desa -->
+            <div class="fade-up" style="background: var(--white); border-radius: 16px; padding: 2.5rem; margin-bottom: 2.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.04);">
+                <div style="display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: start;">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--green-mid), var(--green-bright)); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; flex-shrink: 0;">
+                        🏡
+                    </div>
+                    <div>
+                        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--green-deep); margin-bottom: 1rem;">
+                            Tentang Desa
+                        </h3>
+                        <p style="color: var(--text); line-height: 1.8; font-size: 0.95rem;">
+                            {{ $profil->tentang_desa }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visi & Misi Grid -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
+                
+                <!-- Visi Card -->
+                <div class="fade-up" style="background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 100%); border-radius: 16px; padding: 2.5rem; position: relative; overflow: hidden; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="position: absolute; top: -2rem; right: -2rem; width: 120px; height: 120px; background: rgba(201,168,76,0.1); border-radius: 50%;"></div>
+                    <div style="position: relative; z-index: 2;">
+                        <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(201,168,76,0.2); border: 1px solid rgba(201,168,76,0.4); color: var(--gold); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.4rem 0.9rem; border-radius: 100px; margin-bottom: 1.25rem;">
+                            <span>👁️</span> Visi Desa
+                        </div>
+                        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--white); line-height: 1.5; margin-bottom: 1rem;">
+                            "{{ $profil->visi }}"
+                        </h3>
+                        <p style="color: rgba(255,255,255,0.7); font-size: 0.88rem; line-height: 1.7;">
+                        Desa yang unggul dalam pelayanan publik, berdaya saing, dan berlandaskan nilai-nilai kearifan lokal.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Misi Card -->
+                <div class="fade-up" style="background: var(--white); border-radius: 16px; padding: 2.5rem; border: 2px solid var(--green-bright); position: relative; overflow: hidden; transition: transform 0.3s; box-shadow: 0 4px 20px rgba(37,162,100,0.1);" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="position: absolute; top: 0; right: 0; width: 100px; height: 100px; background: linear-gradient(135deg, rgba(37,162,100,0.05), transparent); border-radius: 0 0 0 100%;"></div>
+                    <div style="position: relative; z-index: 2;">
+                        <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(37,162,100,0.1); border: 1px solid rgba(37,162,100,0.3); color: var(--green-bright); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.4rem 0.9rem; border-radius: 100px; margin-bottom: 1.25rem;">
+                            <span>🎯</span> Misi Desa
+                        </div>
+                        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--green-deep); margin-bottom: 1.5rem;">
+                            Langkah Nyata untuk Desa
+                        </h3>
+                        <ul style="list-style: none; padding: 0; margin: 0;">
+                            @foreach($profil->misi as $index => $misi)
+                            <li style="display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem; {{ !$loop->last ? 'padding-bottom: 1rem; border-bottom: 1px solid #f0ece4;' : '' }}">
+                                <span style="width: 24px; height: 24px; background: var(--green-bright); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0;">{{ $index + 1 }}</span>
+                                <span style="color: var(--text); font-size: 0.9rem; line-height: 1.6;">{{ $misi }}</span>
+                            </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nilai-Nilai Desa -->
+            @if(is_array($profil->nilai_nilai) && count($profil->nilai_nilai) > 0)
+            <div class="fade-up" style="background: var(--white); border-radius: 16px; padding: 2.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.04);">
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--green-deep); margin-bottom: 1.5rem; text-align: center;">
+                    ✨ Nilai-Nilai Desa
+                </h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem;">
+                    @foreach($profil->nilai_nilai as $nilai)
+                    <div style="text-align: center; padding: 1.5rem; background: var(--cream); border-radius: 12px; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <div style="font-size: 2rem; margin-bottom: 0.75rem;">{{ $nilai['icon'] }}</div>
+                        <div style="font-weight: 700; color: var(--green-deep); font-size: 0.95rem; margin-bottom: 0.5rem;">{{ $nilai['nama'] }}</div>
+                        <div style="font-size: 0.82rem; color: var(--muted); line-height: 1.5;">{{ $nilai['deskripsi'] }}</div>
+                    </div>
+                    @endforeach
+                </div>
+            </div>
+            @endif
+
+        </div>
+    </section>
+    @endif
 
     <!-- ══════ ARTIKEL TERBARU (preview 3) ══════ -->
     <section class="section" style="padding-top: 80px;">
@@ -123,6 +217,188 @@
                 </div>
             </a>
             @endforeach
+        </div>
+    </section>
+
+    <!-- ══════ ✅ DOKUMEN DESA (BARU) ══════ -->
+    <section style="background: linear-gradient(180deg, var(--cream) 0%, #f5f0e5 100%); padding: 80px 2rem; position: relative;">
+        <div style="max-width: 1100px; margin: 0 auto;">
+            
+            <!-- Header Section -->
+            <div style="display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem;" class="fade-up">
+                <div>
+                    <div class="section-label">📁 Arsip Digital</div>
+                    <h2 class="section-title">Dokumen Desa</h2>
+                    <p style="color: var(--muted); margin-top: 0.5rem; max-width: 600px; line-height: 1.6; font-size: 0.95rem;">
+                        Unduh dokumen resmi Desa Pattirolokka — peraturan, laporan, APBDes, dan arsip penting lainnya.
+                    </p>
+                </div>
+                <div style="font-size: 0.85rem; color: var(--muted); display: flex; align-items: center; gap: 6px;">
+                    <span style="width: 8px; height: 8px; background: var(--green-bright); border-radius: 50%; display: inline-block;"></span>
+                    {{ $files->count() }} dokumen tersedia
+                </div>
+            </div>
+
+            <!-- Filter Kategori -->
+            <div class="fade-up" style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem;">
+                <button class="filter-btn-dokumen active" data-filter="all" style="
+                    background: var(--green-deep); color: var(--white); border: 1px solid var(--green-deep);
+                    font-size: 0.82rem; font-weight: 600; padding: 0.5rem 1.1rem; border-radius: 100px;
+                    cursor: pointer; transition: all 0.2s;
+                ">Semua Dokumen</button>
+                <button class="filter-btn-dokumen" data-filter="Peraturan Desa" style="
+                    background: var(--white); border: 1px solid #e0d9c9; color: var(--muted);
+                    font-size: 0.82rem; font-weight: 600; padding: 0.5rem 1.1rem; border-radius: 100px;
+                    cursor: pointer; transition: all 0.2s;
+                ">Peraturan Desa</button>
+                <button class="filter-btn-dokumen" data-filter="APBDes" style="
+                    background: var(--white); border: 1px solid #e0d9c9; color: var(--muted);
+                    font-size: 0.82rem; font-weight: 600; padding: 0.5rem 1.1rem; border-radius: 100px;
+                    cursor: pointer; transition: all 0.2s;
+                ">APBDes</button>
+                <button class="filter-btn-dokumen" data-filter="Laporan" style="
+                    background: var(--white); border: 1px solid #e0d9c9; color: var(--muted);
+                    font-size: 0.82rem; font-weight: 600; padding: 0.5rem 1.1rem; border-radius: 100px;
+                    cursor: pointer; transition: all 0.2s;
+                ">Laporan</button>
+                <button class="filter-btn-dokumen" data-filter="Surat Menyurat" style="
+                    background: var(--white); border: 1px solid #e0d9c9; color: var(--muted);
+                    font-size: 0.82rem; font-weight: 600; padding: 0.5rem 1.1rem; border-radius: 100px;
+                    cursor: pointer; transition: all 0.2s;
+                ">Surat Menyurat</button>
+                <button class="filter-btn-dokumen" data-filter="Lainnya" style="
+                    background: var(--white); border: 1px solid #e0d9c9; color: var(--muted);
+                    font-size: 0.82rem; font-weight: 600; padding: 0.5rem 1.1rem; border-radius: 100px;
+                    cursor: pointer; transition: all 0.2s;
+                ">Lainnya</button>
+            </div>
+
+            <!-- Grid Dokumen -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem;">
+                @forelse($files as $index => $file)
+                    @php
+                        // Tentukan icon dan warna berdasarkan extension
+                        $ext = strtolower($file->extension);
+                        if (in_array($ext, ['pdf'])) {
+                            $iconBg = '#fee2e2';
+                            $iconColor = '#dc2626';
+                            $iconEmoji = '📕';
+                        } elseif (in_array($ext, ['doc', 'docx'])) {
+                            $iconBg = '#dbeafe';
+                            $iconColor = '#2563eb';
+                            $iconEmoji = '📘';
+                        } elseif (in_array($ext, ['xls', 'xlsx'])) {
+                            $iconBg = '#d1fae5';
+                            $iconColor = '#059669';
+                            $iconEmoji = '📗';
+                        } elseif (in_array($ext, ['jpg', 'jpeg', 'png', 'gif'])) {
+                            $iconBg = '#fef3c7';
+                            $iconColor = '#d97706';
+                            $iconEmoji = '🖼️';
+                        } else {
+                            $iconBg = '#f3f4f6';
+                            $iconColor = '#6b7280';
+                            $iconEmoji = '📄';
+                        }
+                        
+                        // Format ukuran file
+                        $size = $file->size;
+                        if ($size >= 1048576) {
+                            $sizeFormatted = number_format($size / 1048576, 2) . ' MB';
+                        } else {
+                            $sizeFormatted = number_format($size / 1024, 2) . ' KB';
+                        }
+                    @endphp
+                    <div class="card-dokumen fade-up" 
+                         data-category="{{ $file->category }}"
+                         style="
+                            background: var(--white); border-radius: 14px; padding: 1.5rem;
+                            border: 1px solid #ede8df; transition: all 0.25s;
+                            display: flex; flex-direction: column; gap: 0.75rem;
+                            position: relative; overflow: hidden;
+                         "
+                         onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 12px 36px rgba(0,0,0,0.08)'; this.style.borderColor='transparent'"
+                         onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'; this.style.borderColor='#ede8df'"
+                         >
+                        
+                        <!-- Accent bar di kiri -->
+                        <div style="position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: linear-gradient(180deg, var(--green-bright), var(--gold));"></div>
+                        
+                        <!-- Header: Icon + Info -->
+                        <div style="display: flex; align-items: center; gap: 0.85rem;">
+                            <div style="
+                                width: 48px; height: 48px; border-radius: 12px;
+                                background: {{ $iconBg }}; color: {{ $iconColor }};
+                                display: flex; align-items: center; justify-content: center;
+                                font-size: 1.4rem; flex-shrink: 0;
+                            ">
+                                {{ $iconEmoji }}
+                            </div>
+                            <div style="flex: 1; min-width: 0;">
+                                <div style="
+                                    font-weight: 600; font-size: 0.95rem; color: var(--green-deep);
+                                    line-height: 1.3; margin-bottom: 0.25rem;
+                                    overflow: hidden; text-overflow: ellipsis;
+                                    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+                                " title="{{ $file->original_name }}">
+                                    {{ $file->original_name }}
+                                </div>
+                                <div style="display: flex; gap: 0.75rem; font-size: 0.75rem; color: var(--muted);">
+                                    <span>📅 {{ $file->created_at->format('d M Y') }}</span>
+                                    <span>⚖️ {{ $sizeFormatted }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kategori Badge -->
+                        <div style="
+                            display: inline-block; background: var(--green-light); color: var(--green-mid);
+                            font-size: 0.70rem; font-weight: 700; letter-spacing: 0.08em;
+                            text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 100px;
+                            align-self: flex-start;
+                        ">
+                            {{ $file->category }}
+                        </div>
+
+                        <!-- Deskripsi (jika ada) -->
+                        @if($file->description)
+                            <p style="
+                                font-size: 0.82rem; color: var(--muted); line-height: 1.5;
+                                overflow: hidden; text-overflow: ellipsis;
+                                display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+                                margin: 0;
+                            ">
+                                {{ $file->description }}
+                            </p>
+                        @endif
+
+                        <!-- Tombol Download -->
+                        <a href="{{ route('public.files.download', $file->id) }}" style="
+                            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+                            background: var(--green-deep); color: var(--white);
+                            font-size: 0.85rem; font-weight: 600; padding: 0.65rem 1.2rem;
+                            border-radius: 8px; text-decoration: none; transition: all 0.2s;
+                            margin-top: auto;
+                        " onmouseover="this.style.background='var(--green-mid)'; this.style.transform='translateY(-1px)'" onmouseout="this.style.background='var(--green-deep)'; this.style.transform='translateY(0)'">
+                            ⬇️ Unduh Dokumen
+                        </a>
+                    </div>
+                @empty
+                    <div style="
+                        grid-column: 1 / -1; text-align: center; padding: 3rem 1rem;
+                        background: var(--white); border-radius: 14px; border: 1px solid #ede8df;
+                    ">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📁</div>
+                        <p style="color: var(--muted); font-size: 0.95rem; margin-bottom: 0.5rem;">
+                            Belum ada dokumen yang tersedia.
+                        </p>
+                        <p style="color: var(--muted); font-size: 0.82rem;">
+                            Silakan cek kembali nanti atau hubungi admin desa.
+                        </p>
+                    </div>
+                @endforelse
+            </div>
+
         </div>
     </section>
 
@@ -276,4 +552,46 @@
 
     </div>
 </section>
+
+<!-- ══════ ✅ JAVASCRIPT FILTER DOKUMEN ══════ -->
+@push('scripts')
+<script>
+    // Filter Dokumen by Kategori
+    document.querySelectorAll('.filter-btn-dokumen').forEach(btn => {
+        btn.addEventListener('click', function() {
+            // Update active state
+            document.querySelectorAll('.filter-btn-dokumen').forEach(b => {
+                b.style.background = 'var(--white)';
+                b.style.color = 'var(--muted)';
+                b.style.borderColor = '#e0d9c9';
+                b.classList.remove('active');
+            });
+            this.style.background = 'var(--green-deep)';
+            this.style.color = 'var(--white)';
+            this.style.borderColor = 'var(--green-deep)';
+            this.classList.add('active');
+
+            const filter = this.dataset.filter;
+            const cards = document.querySelectorAll('.card-dokumen');
+            
+            cards.forEach(card => {
+                if (filter === 'all' || card.dataset.category === filter) {
+                    card.style.display = '';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 10);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(10px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        });
+    });
+</script>
+@endpush
+
 @endsection
